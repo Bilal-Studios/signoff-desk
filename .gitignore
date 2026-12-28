@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.local
+librechat/.env
+librechat/data/
+evals/.runs/
+apps/web/test-results/
+apps/web/playwright-report/
+.DS_Store

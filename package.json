@@ -1,0 +1,30 @@
+{
+  "name": "signoff-desk",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @signoff-desk/web dev",
+    "start": "pnpm --filter @signoff-desk/web start",
+    "mcp:http": "pnpm --filter @signoff-desk/mcp-server start:http",
+    "mcp:stdio": "pnpm --filter @signoff-desk/mcp-server start:stdio",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "build": "pnpm -r --if-present build",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:e2e": "pnpm --filter @signoff-desk/web test:e2e",
+    "eval:a": "pnpm --filter @signoff-desk/evals suite-a",
+    "eval:b": "pnpm --filter @signoff-desk/evals eval-b",
+    "eval:report": "pnpm --filter @signoff-desk/evals report"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
