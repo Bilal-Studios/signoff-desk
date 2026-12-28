@@ -1,7 +1,9 @@
 name: CI
 
-# Manual trigger while the repository is private. Add `push` and `pull_request` when public.
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:

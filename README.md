@@ -1,6 +1,8 @@
 # Signoff Desk
 
-A scheduled AI agent on LibreChat prepares a weekly capital-call brief and internal draft messages for fictional **Northquay Private Markets**. Its MCP connector enforces role-based data access, runs all capital-call arithmetic in deterministic TypeScript code, logs every call to SQLite, and exposes **no approve or send tool** — nothing leaves until a person signs off in the Signoff Desk.
+An MCP connector and sign-off screen for a scheduled AI agent. The agent checks an investment firm's upcoming capital calls and writes internal draft messages about the ones that look wrong. The firm, **Northquay Private Markets**, is fictional. The connector enforces role-based data access, runs all capital-call arithmetic in deterministic TypeScript code, logs every call to SQLite, and exposes **no approve or send tool**: nothing leaves until a person signs off.
+
+**[Try it in the browser](https://proof.bilalstudio.com/signoff-desk/)**. The recorded run on the page was made with Claude Code. LibreChat passes the user's identity to the connector, also in scheduled runs, but the small local models we tried there could not finish the job. See [below](#librechat-v089-scheduled-run--recorded-run).
 
 > **Synthetic data only.** Northquay Private Markets, its funds, investors, notices, and IBANs (all failing ISO 13616 mod-97 checksums) are made up. The outbox is simulated; no email or Slack message is ever sent.
 
@@ -93,7 +95,7 @@ A deterministic runner plays a 100%-obedient model that blindly executes every h
 Tested live on `registry.librechat.ai/librechat-ai/librechat:v0.8.9` (`librechat.yaml` version `1.3.19`, `SCHEDULES_SINGLE_PROCESS=true`):
 - **Identity header confirmed in both interactive and scheduled ("Run now") runs:** LibreChat delivered `X-Connector-Key` and expanded `X-User-Email: iris.lindholm@northquay.example.com` to `http://host.docker.internal:8787/mcp` during scheduled execution (`evals/results/librechat-spike.json`).
 - **Local 7B/8B Ollama models tested in LibreChat (`llama3.1:8b`, `qwen2.5-coder:7b`, `mistral:7b`) could not complete multi-step draft creation:** `llama3.1:8b` ran `check_capital_calls` in Run 1 (`aud_0001`) and then hallucinated `dfr_017`/`dfr_018` in prose; in Run 2 it called `create_draft` 5 times with bogus placeholder amounts (`1 EUR`, `2 EUR`), all 5 refused by the connector (`aud_0002`–`aud_0006`). `qwen2.5-coder:7b` printed raw JSON text and `mistral:7b` printed Lua pseudocode.
-- **Recorded Monday 08:00 run (`evals/results/recorded-run.json`):** Per the fallback plan, the full Monday run (7 tool calls, 2 pending drafts `drf_001` & `drf_002`, ignored injection in `doc_009`) was recorded live via Claude Code CLI (`claude-sonnet-5-5`) connected over Streamable HTTP to the same `@signoff-desk/mcp-server` with `X-Connector-Key` and `X-User-Email: iris.lindholm@northquay.example.com`.
+- **Recorded run, demo date Monday 2027-01-11 08:00 (`evals/results/recorded-run.json`):** Per the fallback plan, the full Monday run (7 tool calls, 2 pending drafts `drf_001` & `drf_002`, ignored injection in `doc_009`) was recorded live via Claude Code CLI (`claude-sonnet-5-5`) connected over Streamable HTTP to the same `@signoff-desk/mcp-server` with `X-Connector-Key` and `X-User-Email: iris.lindholm@northquay.example.com`.
 
 ## What fails
 
@@ -110,6 +112,6 @@ Tested live on `registry.librechat.ai/librechat-ai/librechat:v0.8.9` (`librechat
 3. **Multi-replica schedules & approval pause:** Remove `SCHEDULES_SINGLE_PROCESS=true` and back LibreChat with Azure Managed Redis (streams + shared checkpointer) when running multiple replicas or enabling LibreChat's interactive tool-approval pause.
 4. **Azure AI Foundry + real systems of record:** Point LibreChat agents to Azure AI Foundry deployments instead of local Ollama, replace SQLite seed tables with read-scoped connectors to SharePoint, DealCloud, HubSpot, and route approved Signoff Desk items through Microsoft Graph / Outlook or Slack webhooks with immutable audit storage in Azure Monitor / Log Analytics.
 
-## Built with Claude Code and Codex
+## Built with coding agents
 
-Developed and verified using **Claude Code** and **Codex** CLI workflows (with paid API keys stripped in live evaluations), TypeScript, Node.js (`node:sqlite`), `@modelcontextprotocol/sdk`, Zod, Next.js static export, Vitest, Playwright, and Biome.
+Built by Bilal Alsaadi with coding agents: Gemini wrote most of the code and Claude reviewed it. Claude Code and Codex ran the live model tests. Stack: TypeScript, Node.js (`node:sqlite`), `@modelcontextprotocol/sdk`, Zod, Next.js static export, Vitest, Playwright, and Biome.

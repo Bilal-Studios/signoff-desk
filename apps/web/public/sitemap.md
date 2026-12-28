@@ -1,6 +1,6 @@
 # Sitemap — Signoff Desk
 
-- `/signoff-desk/` — Overview, recorded Monday 08:00 run, Suite A & Eval B results
+- `/signoff-desk/` — Overview, recorded run, Suite A & Eval B results
 - `/signoff-desk/desk/` — Human sign-off workspace, pending drafts, verified source rows, simulated outbox
 - `/signoff-desk/attack/` — Interactive worst-case prompt-injection simulator (in-browser, no model)
 - `/signoff-desk/audit/` — Filterable audit log table

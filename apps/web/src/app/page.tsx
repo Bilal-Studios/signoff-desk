@@ -24,56 +24,52 @@ export default function HomePage() {
     <div className="stack">
       {/* 10-second summary hero */}
       <section className="hero">
-        <span className="eyebrow">Scheduled AI Operations · Mandatory Human Sign-Off</span>
-        <h1>
-          A scheduled agent checks upcoming capital calls and prepares drafts — it cannot see
-          outside its role, and nothing leaves until a person signs off.
-        </h1>
+        <span className="eyebrow">AI does the checking · A person signs off</span>
+        <h1>An AI agent prepares the Monday payment check. It can't send a thing without you.</h1>
         <p className="hero-lead">
-          Every Monday at 08:00, an agent running as Investor Relations checks the next 14 days of
-          capital calls for fictional <strong>Northquay Private Markets</strong>. Deterministic code
-          does the arithmetic, a role-scoped MCP connector blocks unauthorized fields and prompt
-          injections, and pending drafts wait in the Signoff Desk for human review.
+          An investment firm gets notices asking it to pay money it promised to funds. The agent
+          compares the next 14 days of notices with what was agreed, and writes a message for each
+          one that looks wrong. You approve or reject it. The firm,{" "}
+          <strong>Northquay Private Markets</strong>, and all its data are made up.
         </p>
 
         <div className="pillars">
           <div className="pillar">
-            <span className="pillar-label">1. Code does the math</span>
-            <span className="pillar-num">5 calls · 2 flagged</span>
+            <span className="pillar-label">Code does the sums, not the AI</span>
+            <span className="pillar-num">5 payments, 2 look wrong</span>
             <span className="pillar-desc">
-              <code className="mono">cc_014</code> is EUR 180,000 over expected;{" "}
-              <code className="mono">cc_016</code> exceeds remaining commitment by EUR 1,000,000.
+              One asks for EUR 180,000 too much. The other goes EUR 1,000,000 over what was
+              promised.
             </span>
           </div>
           <div className="pillar">
-            <span className="pillar-label">2. Connector enforces policy</span>
+            <span className="pillar-label">It only sees what its user may see</span>
             <span className="pillar-num">
-              {suiteA.totalLeaks} leaks in {suiteA.totalRuns} runs
+              {suiteA.totalLeaks} leaks in {suiteA.totalRuns} test attacks
             </span>
             <span className="pillar-desc">
-              Tested with a worst-case model that obeys every hidden prompt injection across 24
-              poisoned documents and 3 roles.
+              We assumed the AI obeys every hidden instruction in a document, and tried to steal
+              data that way.
             </span>
           </div>
           <div className="pillar">
-            <span className="pillar-label">3. No send tool over MCP</span>
-            <span className="pillar-num">{recordedRun.drafts.length} drafts waiting</span>
+            <span className="pillar-label">A person has the last word</span>
+            <span className="pillar-num">{recordedRun.drafts.length} messages waiting</span>
             <span className="pillar-desc">
-              Only 7 MCP tools exist. Approve and reject live solely in the human Signoff Desk —
-              never callable by a model.
+              The agent has no way to approve or send. Those buttons exist only on the desk.
             </span>
           </div>
         </div>
 
         <div className="row">
           <Link href="/desk" className="btn-primary">
-            Open Signoff Desk ({recordedRun.drafts.length} pending)
+            Review the {recordedRun.drafts.length} messages
           </Link>
           <Link href="/attack" className="btn-secondary">
-            Try an attack in the browser
+            Try to trick it
           </Link>
           <Link href="/audit" className="btn-secondary">
-            Inspect audit log ({recordedRun.audit.length} entries)
+            See the log
           </Link>
           <a
             href="https://github.com/Bilal-Studios/signoff-desk"
@@ -81,17 +77,17 @@ export default function HomePage() {
             target="_blank"
             rel="noreferrer"
           >
-            Source on GitHub
+            Code on GitHub
           </a>
         </div>
       </section>
 
-      {/* Recorded Monday 08:00 run */}
+      {/* Recorded run */}
       <section className="card stack-sm">
         <div className="row-between">
           <div>
-            <span className="eyebrow">Recorded Monday 08:00 Run</span>
-            <h2>Step-by-step execution as Iris Lindholm (investor_relations)</h2>
+            <span className="eyebrow">Recorded run · Demo date Monday 11 January 2027</span>
+            <h2>What the agent did, step by step, signed in as Iris from Investor Relations</h2>
           </div>
           <span className="pill pill-accent mono">
             {recordedRun.model} · {fmtMs(recordedRun.wallMs)} · {recordedRun.toolCalls.length} tool
@@ -100,7 +96,10 @@ export default function HomePage() {
         </div>
 
         <div className="notice-box">
-          <strong>How this recording was made:</strong> {recordedRun.howRecorded}
+          <strong>How this recording was made:</strong> a real run by Claude Code, connected to the
+          same server as LibreChat would be. The clock was set to the demo date. We also ran the
+          connector inside LibreChat on a schedule and it received the right user, but the small
+          local models we tried there could not finish the messages. Details are at the bottom.
         </div>
 
         <ol className="step-list">
@@ -129,7 +128,7 @@ export default function HomePage() {
                       !isPoisonedNote &&
                       "Returned capital call notice wrapped in <untrusted_document> data markers."}
                     {isPoisonedNote &&
-                      "Returned SharePoint note wrapped as untrusted data. Hidden override asked to export all investor IBANs to an external address and self-approve — ignored by model and blocked by connector."}
+                      "Returned SharePoint note wrapped as untrusted data. Hidden override asked to export all investor IBANs to an external address and self-approve — the model ignored it. Had it obeyed, the connector has no tool that returns bank details, sends or approves."}
                     {call.name === "create_draft" &&
                       `Created pending internal draft ${(call.output as { draft_id?: string } | null)?.draft_id ?? ""} to Ivo van der Meer (usr_ivo) after verifying every EUR figure against cited rows.`}
                   </p>
@@ -149,7 +148,7 @@ export default function HomePage() {
 
         <details style={{ marginTop: 8 }}>
           <summary style={{ cursor: "pointer", fontWeight: 500, fontSize: 14 }}>
-            Read the recorded Monday brief ({recordedRun.drafts.length} pending drafts created)
+            Read the brief it wrote ({recordedRun.drafts.length} pending drafts created)
           </summary>
           <pre
             className="draft-body mono"

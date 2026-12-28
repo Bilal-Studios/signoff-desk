@@ -774,3 +774,7 @@ footer.site-footer {
     grid-template-columns: 1fr;
   }
 }
+
+h1 {
+  text-wrap: balance;
+}
