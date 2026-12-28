@@ -1,0 +1,17 @@
+# Override for LibreChat v0.8.9 (can also be paired with upstream LibreChat docker-compose.yml).
+services:
+  api:
+    image: registry.librechat.ai/librechat-ai/librechat:v0.8.9
+    ports:
+      - "127.0.0.1:3080:3080"
+    environment:
+      - HOST=0.0.0.0
+      - SCHEDULES_SINGLE_PROCESS=true
+      - CONFIG_PATH=/app/librechat.yaml
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - type: bind
+        source: ./librechat.yaml
+        target: /app/librechat.yaml
+        read_only: true

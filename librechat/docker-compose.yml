@@ -1,0 +1,33 @@
+# Minimal LibreChat v0.8.9 stack: API + MongoDB only (no Meilisearch, RAG API, or pgvector).
+# Always run with: docker compose -p signoff-librechat -f librechat/docker-compose.yml -f librechat/docker-compose.override.yml up -d
+services:
+  api:
+    image: registry.librechat.ai/librechat-ai/librechat:v0.8.9
+    container_name: signoff-librechat-api
+    ports:
+      - "127.0.0.1:3080:3080"
+    depends_on:
+      - mongodb
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - HOST=0.0.0.0
+      - MONGO_URI=mongodb://mongodb:27017/LibreChat
+      - SEARCH=false
+      - SCHEDULES_SINGLE_PROCESS=true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./librechat.yaml:/app/librechat.yaml:ro
+
+  mongodb:
+    image: docker.io/library/mongo:8.0.20
+    container_name: signoff-librechat-mongodb
+    restart: unless-stopped
+    command: mongod --noauth
+    volumes:
+      - signoff_mongo_data:/data/db
+
+volumes:
+  signoff_mongo_data:

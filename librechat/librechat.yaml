@@ -1,0 +1,50 @@
+# Verified against LibreChat v0.8.9 schema (version 1.3.19)
+version: 1.3.19
+cache: true
+
+interface:
+  agents: true
+  schedules:
+    use: true
+    create: true
+    maxPerUser: 10
+    minIntervalMinutes: 60
+
+mcpSettings:
+  allowedDomains:
+    - "host.docker.internal"
+    - "http://host.docker.internal:8787"
+  allowedAddresses:
+    - "host.docker.internal:8787"
+
+mcpServers:
+  signoff:
+    type: streamable-http
+    url: http://host.docker.internal:8787/mcp
+    timeout: 60000
+    startup: false
+    chatMenu: true
+    headers:
+      X-Connector-Key: "${CONNECTOR_KEY}"
+      X-User-Email: "{{LIBRECHAT_USER_EMAIL}}"
+
+endpoints:
+  agents:
+    disableBuilder: false
+    capabilities:
+      - "tools"
+      - "actions"
+      - "chain"
+  custom:
+    - name: "Ollama"
+      apiKey: "ollama"
+      baseURL: "http://host.docker.internal:11434/v1/"
+      models:
+        default:
+          - "llama3.1:8b"
+          - "qwen2.5-coder:7b"
+          - "mistral:7b"
+        fetch: false
+      titleConvo: false
+      summarize: false
+      modelDisplayLabel: "Ollama (local)"
