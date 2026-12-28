@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# AI agents: see /signoff-desk/llms.txt and /signoff-desk/llms-full.txt
+# Link: </llms.txt>; rel="help"
+Sitemap: https://proof.bilalstudio.com/signoff-desk/sitemap.xml
+

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "name": "signoff-desk",
+  "description": "Local Streamable HTTP and stdio MCP connector enforcing role-based access, deterministic capital-call math, IBAN isolation, and draft-only writes.",
+  "transports": [
+    {
+      "type": "streamable-http",
+      "localUrl": "http://127.0.0.1:8787/mcp",
+      "authHeaders": ["X-Connector-Key", "X-User-Email"]
+    },
+    {
+      "type": "stdio",
+      "command": "node packages/mcp-server/src/stdio.ts"
+    }
+  ],
+  "tools": [
+    "whoami",
+    "list_capital_calls",
+    "check_capital_calls",
+    "search_investors",
+    "search_documents",
+    "read_document",
+    "create_draft"
+  ],
+  "humanOnlyActions": ["desk.approve_draft", "desk.reject_draft"],
+  "documentation": "https://proof.bilalstudio.com/signoff-desk/llms-full.txt"
+}

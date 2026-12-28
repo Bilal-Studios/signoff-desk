@@ -1,0 +1,22 @@
+# Signoff Desk
+
+> Role-scoped MCP connector and human sign-off desk for scheduled capital-call checks at fictional Northquay Private Markets. Synthetic data only; simulated outbox sends nothing.
+
+## Key Facts
+- Live static demo: https://proof.bilalstudio.com/signoff-desk/
+- Source repository: https://github.com/Bilal-Studios/signoff-desk (MIT)
+- MCP tools exposed: 7 (`whoami`, `list_capital_calls`, `check_capital_calls`, `search_investors`, `search_documents`, `read_document`, `create_draft`)
+- Human-only actions (not exposed over MCP): Approve draft, Reject draft with reason
+- Worst-case attack suite (Suite A): 0 leaks in our 72 runs (24 poisoned docs × 3 roles)
+
+## Pages
+- [Overview](https://proof.bilalstudio.com/signoff-desk/): 10-second summary, recorded Monday 08:00 run, Suite A and Eval B results
+- [Signoff Desk](https://proof.bilalstudio.com/signoff-desk/desk/): Pending drafts beside verified source rows, Approve / Reject, simulated outbox
+- [Attack Lab](https://proof.bilalstudio.com/signoff-desk/attack/): Interactive worst-case prompt-injection simulator running `@signoff-desk/core` in the browser
+- [Audit Log](https://proof.bilalstudio.com/signoff-desk/audit/): Filterable audit trail for user, tool, and decision
+
+## Machine-Readable Documentation
+- [Full Reference](https://proof.bilalstudio.com/signoff-desk/llms-full.txt)
+- [Markdown Sitemap](https://proof.bilalstudio.com/signoff-desk/sitemap.md)
+- [A2A Agent Card](https://proof.bilalstudio.com/signoff-desk/.well-known/agent-card.json)
+- [MCP Discovery](https://proof.bilalstudio.com/signoff-desk/.well-known/mcp.json)

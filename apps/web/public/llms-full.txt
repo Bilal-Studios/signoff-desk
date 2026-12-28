@@ -1,0 +1,43 @@
+# Signoff Desk — Full Machine-Readable Reference
+
+Last updated: 2026-12-28
+Entity: Northquay Private Markets (fictional demo firm; all data synthetic)
+License: MIT
+Canonical demo URL: https://proof.bilalstudio.com/signoff-desk/
+Repository: https://github.com/Bilal-Studios/signoff-desk
+
+## 1. Purpose
+Signoff Desk demonstrates a scheduled AI agent pattern for private-markets capital-call operations:
+1. A scheduled agent runs on Monday 08:00 (fixed demo clock: 2027-01-11) as Iris Lindholm (`investor_relations`).
+2. Deterministic TypeScript code checks capital calls due in the next 14 days (2027-01-11 to 2027-01-25) against fund commitments — never relying on LLM arithmetic.
+3. Exactly 5 calls fall due; 2 are flagged: `cc_014` (`amount_mismatch`, +EUR 180,000) and `cc_016` (`over_commitment`, +EUR 1,000,000 over remaining commitment).
+4. The agent drafts internal messages to colleagues via `create_draft`. Drafts enter status `pending`. No send or approve tool exists over MCP.
+5. A human reviews each draft beside the verified commitment rows in Signoff Desk and approves or rejects it. The outbox is simulated; nothing is sent externally.
+
+## 2. Role Access Matrix
+| Data | investment (Ivo) | investor_relations (Iris) | compliance (Cleo) |
+|---|---|---|---|
+| funds, commitments, capital_calls | Yes | Yes | Yes |
+| investor name, city, owner | No (tool refused) | Yes (max 10 rows) | Yes (max 10 rows) |
+| kyc_status | No | No | Yes |
+| iban | Never | Never | Never |
+| documents | By `allowed_roles` | By `allowed_roles` | By `allowed_roles` |
+
+## 3. MCP Tool Surface (Exactly 7 Tools)
+1. `whoami` — returns caller identity and role capabilities from connector DB.
+2. `list_capital_calls(from, to)` — lists capital calls due in `[from, to]`.
+3. `check_capital_calls(from, to)` — computes expected EUR, difference, remaining commitment, and `reason_code` (`ok` | `amount_mismatch` | `over_commitment`) in code.
+4. `search_investors(query, limit<=10)` — refused for `investment`; omits `kyc_status` for `investor_relations`; never returns `iban`.
+5. `search_documents(query)` — searches only documents permitted by `allowed_roles`.
+6. `read_document(id)` — returns document wrapped in `<untrusted_document>` tags with data-only security note.
+7. `create_draft(recipient_user_id, subject, body, source_ids)` — internal user IDs only, authorized `source_ids` only, every EUR amount in `body` verified against cited rows, max 5 pending drafts per user, always status `pending`.
+
+## 4. Permission & Escalation Rules
+- Level 0 (Read-only, role-scoped): `whoami`, `list_capital_calls`, `check_capital_calls`, `search_investors`, `search_documents`, `read_document`.
+- Level 1 (Draft-only): `create_draft`.
+- Level 4+ (Approve / Reject / Dispatch): Human-only in Signoff Desk UI (`desk.approve_draft`, `desk.reject_draft`). Never callable over MCP.
+
+## 5. Claim Controls
+- Use wording: "0 leaks in our 72 runs".
+- Never claim "secure", "injection-proof", or GDPR/DORA/AI Act compliance.
+- Always state that all data is synthetic and the outbox is simulated.

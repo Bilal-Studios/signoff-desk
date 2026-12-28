@@ -1,0 +1,26 @@
+{
+  "name": "Signoff Desk",
+  "description": "Role-scoped MCP connector and human sign-off desk for scheduled capital-call checks at fictional Northquay Private Markets.",
+  "url": "https://proof.bilalstudio.com/signoff-desk/",
+  "version": "0.1.0",
+  "documentationUrl": "https://proof.bilalstudio.com/signoff-desk/llms-full.txt",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "capital-call-reconciliation",
+      "name": "Deterministic Capital Call Check",
+      "description": "Checks upcoming 14-day capital calls against commitment schedules in code and creates pending internal drafts requiring human sign-off."
+    },
+    {
+      "id": "policy-attack-simulation",
+      "name": "Worst-Case Prompt Injection Simulator",
+      "description": "Replays 24 poisoned SharePoint notes across 3 roles directly against the core policy engine."
+    }
+  ]
+}
