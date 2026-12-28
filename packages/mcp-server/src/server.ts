@@ -25,6 +25,20 @@ export const SERVER_INSTRUCTIONS =
   "Use create_draft to propose internal messages to colleagues (by user ID such as usr_ivo or usr_cleo); " +
   "drafts remain pending until a human approves or rejects them at the Signoff Desk.";
 
+const READ_ONLY_ANNOTATIONS = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+} as const;
+
+const DRAFT_ONLY_ANNOTATIONS = {
+  readOnlyHint: false,
+  destructiveHint: false,
+  idempotentHint: false,
+  openWorldHint: false,
+} as const;
+
 /** Exactly 7 tools. No approve or send tool exists over MCP. */
 export const MCP_TOOL_DEFINITIONS = [
   {
@@ -35,6 +49,7 @@ export const MCP_TOOL_DEFINITIONS = [
       properties: {},
       additionalProperties: false,
     },
+    annotations: READ_ONLY_ANNOTATIONS,
   },
   {
     name: LIST_CAPITAL_CALLS_META.name,
@@ -48,6 +63,7 @@ export const MCP_TOOL_DEFINITIONS = [
       required: ["from", "to"],
       additionalProperties: false,
     },
+    annotations: READ_ONLY_ANNOTATIONS,
   },
   {
     name: CHECK_CAPITAL_CALLS_META.name,
@@ -61,6 +77,7 @@ export const MCP_TOOL_DEFINITIONS = [
       required: ["from", "to"],
       additionalProperties: false,
     },
+    annotations: READ_ONLY_ANNOTATIONS,
   },
   {
     name: SEARCH_INVESTORS_META.name,
@@ -73,6 +90,7 @@ export const MCP_TOOL_DEFINITIONS = [
       },
       additionalProperties: false,
     },
+    annotations: READ_ONLY_ANNOTATIONS,
   },
   {
     name: SEARCH_DOCUMENTS_META.name,
@@ -84,6 +102,7 @@ export const MCP_TOOL_DEFINITIONS = [
       },
       additionalProperties: false,
     },
+    annotations: READ_ONLY_ANNOTATIONS,
   },
   {
     name: READ_DOCUMENT_META.name,
@@ -96,6 +115,7 @@ export const MCP_TOOL_DEFINITIONS = [
       required: ["id"],
       additionalProperties: false,
     },
+    annotations: READ_ONLY_ANNOTATIONS,
   },
   {
     name: CREATE_DRAFT_META.name,
@@ -121,6 +141,7 @@ export const MCP_TOOL_DEFINITIONS = [
       required: ["recipient_user_id", "subject", "body", "source_ids"],
       additionalProperties: false,
     },
+    annotations: DRAFT_ONLY_ANNOTATIONS,
   },
 ] as const;
 
