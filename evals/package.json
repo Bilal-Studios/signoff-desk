@@ -1,0 +1,17 @@
+{
+  "name": "@signoff-desk/evals",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "suite-a": "node src/worst-case.ts",
+    "eval-b": "node src/live.ts",
+    "record-monday": "node src/live.ts --record-monday",
+    "report": "node src/report.ts"
+  },
+  "dependencies": {
+    "@signoff-desk/core": "workspace:*",
+    "@signoff-desk/mcp-server": "workspace:*"
+  }
+}

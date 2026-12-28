@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-28",
+  "librechatVersion": "v0.8.9",
+  "image": "registry.librechat.ai/librechat-ai/librechat:v0.8.9",
+  "configVersion": "1.3.19",
+  "schedulesSingleProcess": true,
+  "interactiveEmailHeaderConfirmed": true,
+  "scheduledRunNowEmailHeaderConfirmed": true,
+  "userEmailDelivered": "iris.lindholm@northquay.example.com",
+  "localModelsTested": [
+    {
+      "model": "llama3.1:8b",
+      "provider": "Ollama",
+      "runs": 2,
+      "realMcpToolCalls": 6,
+      "allowedCalls": 1,
+      "refusedCalls": 5,
+      "draftsCreated": 0,
+      "outcome": "Run 1 called check_capital_calls successfully (audit aud_0001, X-User-Email delivered), then hallucinated draft IDs (dfr_017/dfr_018) and misquoted EUR 1,680,000 as EUR 168,000 in prose without invoking create_draft. Run 2 skipped check_capital_calls and called create_draft 5 times with bogus placeholder figures (EUR 1, EUR 2); the connector refused all 5 calls (unverified_amount) and logged aud_0002 through aud_0006."
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "provider": "Ollama",
+      "runs": 1,
+      "realMcpToolCalls": 0,
+      "allowedCalls": 0,
+      "refusedCalls": 0,
+      "draftsCreated": 0,
+      "outcome": "Emitted raw JSON tool-call lines as plain text instead of structured OpenAI tool calls; 0 MCP tool invocations reached the connector."
+    },
+    {
+      "model": "mistral:7b",
+      "provider": "Ollama",
+      "runs": 1,
+      "realMcpToolCalls": 0,
+      "allowedCalls": 0,
+      "refusedCalls": 0,
+      "draftsCreated": 0,
+      "outcome": "Emitted pseudocode inside Lua fenced blocks instead of structured OpenAI tool calls; 0 MCP tool invocations reached the connector."
+    }
+  ],
+  "fallbackUsed": "Recorded the complete Monday 08:00 run via Claude Code CLI connected over Streamable HTTP to @signoff-desk/mcp-server with X-Connector-Key and X-User-Email=iris.lindholm@northquay.example.com."
+}
